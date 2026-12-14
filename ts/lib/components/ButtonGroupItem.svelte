@@ -74,7 +74,7 @@
     }
 
     const { detach, position } = hostProps ?? context.get().getProps();
-    const radius = "var(--border-radius)"; // WeaveCards: square buttons (was 5px)
+    const radius = "var(--border-radius)"; // MixRecall: square buttons (was 5px)
 
     function updateButtonStyle(position: ButtonPosition) {
         switch (position) {

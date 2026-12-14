@@ -5,7 +5,7 @@
 @use "sass:color";
 @use "functions" as *;
 @use "color-palette" as *;
-@use "weavecards-tokens"; // WeaveCards: design tokens
+@use "mixrecall-tokens"; // MixRecall: design tokens
 
 @function palette($key, $shade) {
     $color: map.get($color-palette, $key);
@@ -460,8 +460,8 @@ $vars: (
     ),
 );
 
-// WeaveCards: apply the WeaveCards design tokens (generated from docs/design/tokens.json)
-$vars: map.deep-merge($vars, weavecards-tokens.$overrides);
+// MixRecall: apply the MixRecall design tokens (generated from docs/design/tokens.json)
+$vars: map.deep-merge($vars, mixrecall-tokens.$overrides);
 
 @function prop($keyword) {
     @return var(--#{$keyword});

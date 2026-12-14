@@ -1,14 +1,14 @@
 // Copyright: Ankitects Pty Ltd and contributors
 // License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 
-//! WeaveCards: show the app's name in translated strings.
+//! MixRecall: show the app's name in translated strings.
 //!
 //! Applied at build time to every .ftl file of every language, before the
 //! strings are embedded, so Rust, Python (via the backend) and the web pages
 //! all see the same text. The translation files themselves stay untouched,
 //! which keeps upstream merges clean.
 //!
-//! "Anki" as a standalone word becomes "WeaveCards". Not affected: other words
+//! "Anki" as a standalone word becomes "MixRecall". Not affected: other words
 //! that start with Anki (AnkiWeb, AnkiDroid, AnkiMobile, AnkiHub), comments,
 //! and the messages in [KEEP_ANKI], which name the Anki ecosystem rather than
 //! this app.
@@ -43,12 +43,12 @@ const KEEP_ANKI: &[&str] = &[
     "about-anki-is-a-friendly-intelligent-spaced",
     "about-anki-is-licensed-under-the-agpl3",
     "qt-accel-support-anki",
-    // Our own attribution line (ftl/qt/weavecards.ftl)
-    "weavecards-about-based-on-anki",
+    // Our own attribution line (ftl/qt/mixrecall.ftl)
+    "mixrecall-about-based-on-anki",
 ];
 
 const FROM: &str = "Anki";
-const TO: &str = "WeaveCards";
+const TO: &str = "MixRecall";
 
 /// Rename the app in the messages of one .ftl file.
 pub fn rebrand(ftl: &str) -> String {
@@ -84,7 +84,7 @@ fn message_id(line: &str) -> Option<&str> {
 /// Replace "Anki" when it is a word of its own. ASCII letters and digits next
 /// to it mean it is part of a longer word (AnkiWeb); other scripts are fine
 /// (Japanese "Ankiの" is still the app name). English "Anki's" becomes
-/// "WeaveCards'".
+/// "MixRecall'".
 fn replace_word(line: &str) -> String {
     let bytes = line.as_bytes();
     let mut out = String::with_capacity(line.len() + 16);

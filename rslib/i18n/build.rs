@@ -4,9 +4,9 @@
 mod check;
 mod extract;
 mod gather;
+mod mixrecall; // MixRecall: app name in translated strings
 mod python;
 mod typescript;
-mod weavecards; // WeaveCards: app name in translated strings
 mod write_strings;
 
 use std::path::PathBuf;

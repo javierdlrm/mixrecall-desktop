@@ -334,7 +334,7 @@ class AnkiApp(QApplication):
 
     KEY = (
         os.environ.get("ANKI_SINGLE_INSTANCE_KEY")
-        or f"weavecards{checksum(getpass.getuser())}"  # WeaveCards: run alongside Anki
+        or f"mixrecall{checksum(getpass.getuser())}"  # MixRecall: run alongside Anki
     )
     TMOUT = 30000
 
@@ -486,8 +486,8 @@ def parseArgs(argv: list[str]) -> tuple[argparse.Namespace, list[str]]:
     if is_mac and len(argv) > 1 and argv[1].startswith("-psn"):
         argv = [argv[0]]
     parser = argparse.ArgumentParser(
-        description=f"WeaveCards {appVersion}"
-    )  # WeaveCards: app name
+        description=f"MixRecall {appVersion}"
+    )  # MixRecall: app name
     parser.usage = "%(prog)s [OPTIONS] [file to import/add-on to install]"
     parser.add_argument("-b", "--base", help="path to base folder", default="")
     parser.add_argument("-p", "--profile", help="profile name to load", default="")
@@ -495,8 +495,8 @@ def parseArgs(argv: list[str]) -> tuple[argparse.Namespace, list[str]]:
     parser.add_argument(
         "-v",
         "--version",
-        help="print the WeaveCards version and exit",
-        action="store_true",  # WeaveCards: app name
+        help="print the MixRecall version and exit",
+        action="store_true",  # MixRecall: app name
     )
     parser.add_argument(
         "--safemode", help="disable add-ons and automatic syncing", action="store_true"
@@ -643,7 +643,7 @@ def _run(argv: list[str] | None = None, exec: bool = True) -> AnkiApp | None:
     opts, args = parseArgs(argv)
 
     if opts.version:
-        print(f"WeaveCards {appVersion}")  # WeaveCards: app name
+        print(f"MixRecall {appVersion}")  # MixRecall: app name
         return None
 
     if PROFILE_CODE:
@@ -711,9 +711,9 @@ def _run(argv: list[str] | None = None, exec: bool = True) -> AnkiApp | None:
         os.environ["QT_QPA_PLATFORM"] = "windows:altgr"
 
     # create the app
-    # WeaveCards: app name
-    QCoreApplication.setApplicationName("WeaveCards")
-    QGuiApplication.setDesktopFileName("weavecards")
+    # MixRecall: app name
+    QCoreApplication.setApplicationName("MixRecall")
+    QGuiApplication.setDesktopFileName("mixrecall")
     app = AnkiApp(argv)
     if app.secondInstance():
         # we've signaled the primary instance, so we should close

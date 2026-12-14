@@ -488,8 +488,8 @@ class AnkiQt(QMainWindow):
             problems = future.result()
             if not problems:
                 showInfo(
-                    "Profiles can now be opened with an older version of WeaveCards."
-                )  # WeaveCards: app name
+                    "Profiles can now be opened with an older version of MixRecall."
+                )  # MixRecall: app name
             else:
                 showWarning(
                     "The following profiles could not be downgraded: {}".format(
@@ -511,7 +511,7 @@ class AnkiQt(QMainWindow):
         restoreGeom(self, "mainWindow")
         restoreState(self, "mainWindow")
         # titlebar
-        self.setWindowTitle(f"{self.pm.name} - WeaveCards")  # WeaveCards: app name
+        self.setWindowTitle(f"{self.pm.name} - MixRecall")  # MixRecall: app name
         # show and raise window for osx
         self.show()
         self.activateWindow()
@@ -653,7 +653,7 @@ class AnkiQt(QMainWindow):
         except Exception as e:
             if "FileTooNew" in str(e):
                 showWarning(
-                    "This profile requires a newer version of WeaveCards to open. Did you forget to use the Downgrade button prior to switching versions?"  # WeaveCards: app name
+                    "This profile requires a newer version of MixRecall to open. Did you forget to use the Downgrade button prior to switching versions?"  # MixRecall: app name
                 )
             else:
                 showWarning(
@@ -1478,7 +1478,7 @@ title="{}" {}>{}</button>""".format(
         m.actionFullScreen.setShortcutContext(Qt.ShortcutContext.ApplicationShortcut)
 
     def updateTitleBar(self) -> None:
-        self.setWindowTitle("WeaveCards")  # WeaveCards: app name
+        self.setWindowTitle("MixRecall")  # MixRecall: app name
 
     # View
     ##########################################################################

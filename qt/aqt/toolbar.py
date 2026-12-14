@@ -300,7 +300,7 @@ class Toolbar:
         )
         self.web.stdHtml(
             body,
-            css=["css/toolbar.css", "css/weavecards.css"],  # WeaveCards: look
+            css=["css/toolbar.css", "css/mixrecall.css"],  # MixRecall: look
             js=["js/vendor/jquery.min.js", "js/toolbar.js"],
             context=web_context,
         )
@@ -498,7 +498,7 @@ class BottomBar(Toolbar):
             css=[
                 "css/toolbar.css",
                 "css/toolbar-bottom.css",
-                "css/weavecards.css",  # WeaveCards: look
+                "css/mixrecall.css",  # MixRecall: look
             ],
             context=web_context,
         )

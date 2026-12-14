@@ -359,7 +359,7 @@ class Reviewer:
             css=[
                 "css/toolbar-bottom.css",
                 "css/reviewer-bottom.css",
-                "css/weavecards.css",  # WeaveCards: look
+                "css/mixrecall.css",  # MixRecall: look
             ],
             js=["js/vendor/jquery.min.js", "js/reviewer-bottom.js"],
             context=ReviewerBottomBar(self),

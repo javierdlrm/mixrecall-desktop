@@ -385,8 +385,8 @@ class Preferences(QDialog):
         qconnect(self.form.theme.currentIndexChanged, self.on_theme_changed)
 
         self.form.styleComboBox.addItems(
-            ["WeaveCards"] + (["Native"] if not is_win else [])
-        )  # WeaveCards: app name
+            ["MixRecall"] + (["Native"] if not is_win else [])
+        )  # MixRecall: app name
         self.form.styleComboBox.setCurrentIndex(self.mw.pm.get_widget_style())
         qconnect(
             self.form.styleComboBox.currentIndexChanged,

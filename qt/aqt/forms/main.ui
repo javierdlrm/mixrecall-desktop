@@ -23,7 +23,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string notr="true">WeaveCards</string><!-- WeaveCards: app name -->
+   <string notr="true">MixRecall</string><!-- MixRecall: app name -->
   </property>
   <property name="windowIcon">
    <iconset resource="icons.qrc">

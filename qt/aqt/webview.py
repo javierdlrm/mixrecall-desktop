@@ -153,8 +153,8 @@ def _js_dialog(
     from aqt import mw
 
     mb = QMessageBox(
-        icon, "WeaveCards", text, buttons, mw.app.activeWindow() or mw
-    )  # WeaveCards: app name
+        icon, "MixRecall", text, buttons, mw.app.activeWindow() or mw
+    )  # MixRecall: app name
     mb.setTextFormat(Qt.TextFormat.PlainText)
     return mb
 

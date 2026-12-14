@@ -366,20 +366,20 @@ class ProfileManager:
 
     @staticmethod
     def _default_base() -> str:
-        # WeaveCards: own data folder instead of Anki2, so it never shares profiles with an installed Anki
+        # MixRecall: own data folder instead of Anki2, so it never shares profiles with an installed Anki
         if is_win:
             from aqt.winpaths import get_appdata
 
-            return os.path.join(get_appdata(), "WeaveCards")
+            return os.path.join(get_appdata(), "MixRecall")
         elif is_mac:
-            return os.path.expanduser("~/Library/Application Support/WeaveCards")
+            return os.path.expanduser("~/Library/Application Support/MixRecall")
         else:
             dataDir = os.environ.get(
                 "XDG_DATA_HOME", os.path.expanduser("~/.local/share")
             )
             if not os.path.exists(dataDir):
                 os.makedirs(dataDir)
-            return os.path.join(dataDir, "WeaveCards")
+            return os.path.join(dataDir, "MixRecall")
 
     def _loadMeta(self, retrying: bool = False) -> LoadMetaResult:
         result = LoadMetaResult()
@@ -488,7 +488,7 @@ create table if not exists profiles
         name = obj[0]
         r = QMessageBox.question(
             None,
-            "WeaveCards",  # WeaveCards: app name
+            "MixRecall",  # MixRecall: app name
             tr.profiles_confirm_lang_choice(lang=name),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,  # type: ignore

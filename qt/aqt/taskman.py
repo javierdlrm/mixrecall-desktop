@@ -98,7 +98,7 @@ class TaskManager(QObject):
         label: str | None = None,
         immediate: bool = False,
         uses_collection=True,
-        title: str = "WeaveCards",  # WeaveCards: app name
+        title: str = "MixRecall",  # MixRecall: app name
     ) -> None:
         "Use QueryOp()/CollectionOp() in new code."
         self.mw.progress.start(
