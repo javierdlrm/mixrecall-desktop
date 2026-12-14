@@ -83,8 +83,7 @@ fn message_id(line: &str) -> Option<&str> {
 
 /// Replace "Anki" when it is a word of its own. ASCII letters and digits next
 /// to it mean it is part of a longer word (AnkiWeb); other scripts are fine
-/// (Japanese "Ankiの" is still the app name). English "Anki's" becomes
-/// "MixRecall'".
+/// (Japanese "Ankiの" is still the app name).
 fn replace_word(line: &str) -> String {
     let bytes = line.as_bytes();
     let mut out = String::with_capacity(line.len() + 16);
@@ -96,17 +95,7 @@ fn replace_word(line: &str) -> String {
             let after_ok = end == line.len() || !is_word_byte(bytes[end]);
             if before_ok && after_ok {
                 out.push_str(TO);
-                if line[end..].starts_with("'s") || line[end..].starts_with("’s") {
-                    let quote = if line[end..].starts_with('\'') {
-                        "'"
-                    } else {
-                        "’"
-                    };
-                    out.push_str(quote);
-                    i = end + quote.len() + 1;
-                } else {
-                    i = end;
-                }
+                i = end;
                 continue;
             }
         }
